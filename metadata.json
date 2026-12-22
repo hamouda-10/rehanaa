@@ -1,0 +1,6 @@
+{
+  "name": "ريحانه",
+  "description": "دار عطور ريحانه الهادئة — كل زجاجة داخل شكل بيضاوي تفتح لتكشف مكوناتها الطبيعية بأسعار مصرية وخيارات دفع محلية متنوعة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

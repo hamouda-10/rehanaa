@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --page: #f7f2ef;
+  --oval: #e6d0c8;
+  --display: #6c533d;
+  --ink: #241b15;
+  --thumb: #d3bbb0;
+  --panel-start: rgb(165, 141, 128);
+  --cursor-ring: #8b8078;
+  --cursor-fill: rgba(200, 185, 176, 0.55);
+
+  --font-display: "Aref Ruqaa", serif;
+  --font-ui: "IBM Plex Sans Arabic", sans-serif;
+
+  /* Transition curves matching the editorial specification */
+  --ease-drop: cubic-bezier(0.66, 0.02, 0.01, 0.98);
+  --ease-panel: cubic-bezier(0.56, 0.18, 0.1, 0.69);
+  --ease-up: cubic-bezier(0.63, 0.13, 0.01, 0.85);
+  --ease-slide: cubic-bezier(0.66, 0, 0, 1);
+  --ease-name: cubic-bezier(0.42, 0.08, 0.16, 1);
+  --ease-arc: cubic-bezier(0.45, 0, 0, 1);
+  --ease-word: cubic-bezier(0.2, 0.34, 0.3, 1);
+  --ease-pair: cubic-bezier(0.72, 0, 0.12, 1);
+  --ease-soft: cubic-bezier(0.4, 0.1, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hide system cursor on fine-pointer mouse devices so ring cursor takes over */
+@media (pointer: fine) and (hover: hover) {
+  body,
+  body a,
+  body button,
+  body [role="button"],
+  body input,
+  body select,
+  body textarea {
+    cursor: none !important;
+  }
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--display);
+  outline-offset: 4px;
+}
+
+.oval-btn:focus-visible {
+  outline: 2px solid var(--display);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* Fonts */
+.font-ruqaa {
+  font-family: var(--font-display);
+  letter-spacing: 0 !important;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+  letter-spacing: 0 !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for inner scrolling areas */
+.editorial-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--thumb) transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--thumb);
+  border-radius: 9999px;
+}
+
+/* Sub-filter underline animation */
+.subfilter-line {
+  transform-origin: right center;
+  transition: transform 0.4s var(--ease-slide);
+}
+
+/* Hairline element */
+.hairline-piece {
+  position: absolute;
+  height: 1px;
+  background-color: rgba(36, 27, 21, 0.72);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Panel arrival transition */
+@keyframes panelBgSettle {
+  0% {
+    background-color: var(--panel-start);
+  }
+  100% {
+    background-color: var(--page);
+  }
+}
+
+@keyframes panelFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerOverlayIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-panel-enter {
+  animation: drawerSlideIn 0.48s var(--ease-slide) both;
+}
+
+.drawer-overlay-enter {
+  animation: drawerOverlayIn 0.3s ease-out both;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
